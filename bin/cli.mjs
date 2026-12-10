@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+import { realpathSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 import { SkyRouteClient } from '../src/index.mjs';
 
 const HELP = `skyroute-instagram — Sky Route Instagram Data CLI & Remote MCP Helper
@@ -111,7 +113,11 @@ export async function runCli(argv = process.argv.slice(2)) {
   return 0;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+const isDirectRun =
+  Boolean(process.argv[1]) &&
+  import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href;
+
+if (isDirectRun) {
   runCli().then(
     (code) => process.exit(code),
     (err) => {
