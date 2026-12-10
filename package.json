@@ -1,6 +1,6 @@
 {
   "name": "skyroute-instagram",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Zero-dependency CLI and Node.js SDK for Sky Route API — scrape public Instagram profiles, Reels, Stories, comments, and hashtags without login or proxies.",
   "type": "module",
   "main": "./src/index.mjs",

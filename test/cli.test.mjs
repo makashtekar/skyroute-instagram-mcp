@@ -20,3 +20,20 @@ test('runCli prints mcp-config and exits 0', async () => {
   const code = await runCli(['mcp-config', '--key', 'sra_live_demo']);
   assert.equal(code, 0);
 });
+
+test('SkyRouteClient formats nested error objects without [object Object]', async () => {
+  const origFetch = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    assert.ok(String(url).includes('media_code=ABC123'));
+    return new Response(JSON.stringify({ error: { message: 'All nodes busy' } }), {
+      status: 503,
+      headers: { 'Content-Type': 'application/json' },
+    });
+  };
+  try {
+    const client = new SkyRouteClient({ apiKey: 'sra_live_test' });
+    await assert.rejects(() => client.getComments('ABC123'), /Sky Route API HTTP 503: All nodes busy/);
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+});

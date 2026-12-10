@@ -41,7 +41,12 @@ export class SkyRouteClient {
     }
 
     if (!res.ok) {
-      const msg = data?.error || data?.message || res.statusText || 'Request failed';
+      const msg =
+        data?.error?.message ||
+        (typeof data?.error === 'string' ? data.error : '') ||
+        data?.message ||
+        res.statusText ||
+        'Request failed';
       const err = new Error(`Sky Route API HTTP ${res.status}: ${msg}`);
       err.status = res.status;
       err.body = data;
@@ -70,8 +75,8 @@ export class SkyRouteClient {
     return this.call('get_ig_user_stories.php', { user_id: userId });
   }
 
-  getComments(code, minId) {
-    return this.call('get_media_comments.php', { code, min_id: minId });
+  getComments(mediaCode, paginationToken) {
+    return this.call('get_media_comments.php', { media_code: mediaCode, pagination_token: paginationToken });
   }
 
   search(query) {
