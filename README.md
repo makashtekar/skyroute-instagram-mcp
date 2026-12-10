@@ -77,9 +77,31 @@ curl -X POST https://api.skyrouteapi.com/mcp \
 
 ---
 
-## REST API Quickstarts
+## REST API & CLI Quickstarts
 
-See [`examples/python_quickstart.py`](./examples/python_quickstart.py) and [`examples/node_quickstart.mjs`](./examples/node_quickstart.mjs).
+### Zero-Install CLI (`npx skyroute-instagram`)
+
+```bash
+export SKY_ROUTE_API_KEY="sra_live_your_key"
+
+npx skyroute-instagram profile nasa
+npx skyroute-instagram id nasa
+npx skyroute-instagram posts nasa
+npx skyroute-instagram search "fitness london"
+npx skyroute-instagram mcp-config
+```
+
+### Node.js SDK (`npm install skyroute-instagram`)
+
+```js
+import { SkyRouteClient } from 'skyroute-instagram';
+
+const client = new SkyRouteClient({ apiKey: process.env.SKY_ROUTE_API_KEY });
+const profile = await client.getProfile('nasa');
+console.log(profile);
+```
+
+See also [`examples/python_quickstart.py`](./examples/python_quickstart.py) and [`examples/node_quickstart.mjs`](./examples/node_quickstart.mjs).
 
 ```python
 import os, requests

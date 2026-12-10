@@ -1,0 +1,48 @@
+{
+  "name": "skyroute-instagram",
+  "version": "1.0.0",
+  "description": "Zero-dependency CLI and Node.js SDK for Sky Route API — scrape public Instagram profiles, Reels, Stories, comments, and hashtags without login or proxies.",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "bin": {
+    "skyroute-instagram": "./bin/cli.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "README.md",
+    "LICENSE",
+    "server.json"
+  ],
+  "scripts": {
+    "test": "node --test test/cli.test.mjs"
+  },
+  "keywords": [
+    "instagram",
+    "instagram-api",
+    "instagram-scraper",
+    "mcp",
+    "mcp-server",
+    "reels",
+    "stories",
+    "social-media",
+    "skyroute",
+    "cli"
+  ],
+  "author": "Sky Route API <support@skyrouteapi.com>",
+  "license": "MIT",
+  "homepage": "https://skyrouteapi.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/makashtekar/skyroute-instagram-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/makashtekar/skyroute-instagram-mcp/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
