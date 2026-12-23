@@ -3,6 +3,7 @@
 [![Remote MCP](https://img.shields.io/badge/MCP-Streamable%20HTTP-38bdf8)](https://skyrouteapi.com/mcp)
 [![OpenAPI 3.0](https://img.shields.io/badge/OpenAPI-3.0%20%2F%203.1-10b981)](https://api.skyrouteapi.com/openapi.json)
 [![Zero-Charge Guarantee](https://img.shields.io/badge/Billing-HTTP%20200%20Only-6366f1)](https://skyrouteapi.com)
+[![M8ven Score](https://m8ven.ai/badge/mcp/makashtekar/skyroute-instagram-mcp)](https://m8ven.ai/mcp/makashtekar/skyroute-instagram-mcp?s=readme)
 
 Official **Remote MCP Server** and developer quickstarts for **[Sky Route API](https://skyrouteapi.com)** — retrieve real-time public Instagram data (profiles, Reels, Stories, Highlights, followers, comments, likers, and hashtag/keyword search) **without Instagram login, cookies, or proxy setup**.
 
